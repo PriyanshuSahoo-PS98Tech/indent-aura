@@ -24,7 +24,7 @@ Elegant indentation rendering • Smart indentation diagnostics • Advanced Col
 # 🎬 Indent Aura In Action
 
 <p align="center">
-  <img src="docs/gifs/indent-aura-preview.gif" width="100%" alt="Indent Aura Preview">
+  <img src="https://raw.githubusercontent.com/PriyanshuSahoo-PS98Tech/indent-aura/main/docs/gifs/indent-aura-preview.gif" width="100%" alt="Indent Aura Preview">
 </p>
 
 ---

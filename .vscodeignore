@@ -14,3 +14,4 @@ node_modules/**
 out/test/**
 test/**
 *.vsix
+docs/gifs/**
