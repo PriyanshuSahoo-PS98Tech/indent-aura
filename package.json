@@ -1,0 +1,233 @@
+{
+  "name": "indent-aura",
+  "displayName": "Indent Aura",
+  "description": "A premium indentation highlighter that adds elegant gradient aura effects to your code editor.",
+  "version": "0.0.1",
+  "publisher": "ps98",
+  "author": {
+    "name": "Priyanshu Sahoo (PS98)",
+    "url": "https://github.com/PriyanshuSahoo-PS98Tech"
+  },
+  "icon": "assets/indent-aura-logo.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Themes"
+  ],
+  "keywords": [
+    "indent",
+    "indentation",
+    "gradient",
+    "glow",
+    "aura",
+    "indent aura",
+    "editor",
+    "highlight",
+    "code style",
+    "spacing",
+    "tabs",
+    "ps98",
+    "priyanshu sahoo"
+  ],
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:indentAura.enable",
+    "onCommand:indentAura.disable",
+    "onCommand:indentAura.refresh",
+    "onCommand:indentAura.selectPreset",
+    "onCommand:indentAura.selectRenderMode",
+    "onCommand:indentAura.openColorStudio",
+    "onCommand:indentAura.toggleWarnings"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "indentAura.enable",
+        "title": "Indent Aura: Enable"
+      },
+      {
+        "command": "indentAura.disable",
+        "title": "Indent Aura: Disable"
+      },
+      {
+        "command": "indentAura.refresh",
+        "title": "Indent Aura: Refresh"
+      },
+      {
+        "command": "indentAura.selectPreset",
+        "title": "Indent Aura: Select Preset"
+      },
+      {
+        "command": "indentAura.selectRenderMode",
+        "title": "Indent Aura: Select Render Mode"
+      },
+      {
+        "command": "indentAura.openColorStudio",
+        "title": "Indent Aura: Open Color Studio"
+      },
+      {
+        "command": "indentAura.toggleWarnings",
+        "title": "Indent Aura: Toggle Indent Warnings"
+      }
+    ],
+    "configuration": {
+      "title": "Indent Aura",
+      "properties": {
+        "indentAura.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable Indent Aura."
+        },
+        "indentAura.renderMode": {
+          "type": "string",
+          "default": "auraLayers",
+          "enum": [
+            "auraLayers",
+            "singleAura",
+            "tabGradient"
+          ],
+          "description": "Choose how Indent Aura renders indentation. auraLayers uses the premium 4-layer fade, singleAura uses one clean block, and tabGradient colors each tab/indent level."
+        },
+        "indentAura.preset": {
+          "type": "string",
+          "default": "default",
+          "enum": [
+            "default",
+            "ps98",
+            "cyberpunk",
+            "ocean",
+            "sunset",
+            "forest",
+            "royal",
+            "custom"
+          ],
+          "description": "Choose the gradient preset for indentation aura. Selecting custom opens Color Studio."
+        },
+        "indentAura.colors": {
+          "type": "array",
+          "default": [
+            "#2563EB",
+            "#3B82F6",
+            "#6366F1",
+            "#A78BFA"
+          ],
+          "description": "Custom gradient colors used when preset is set to custom. Add two or more hex colors."
+        },
+        "indentAura.opacity": {
+          "type": "number",
+          "default": 0.18,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Opacity of the normal indentation aura."
+        },
+        "indentAura.fadeToCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Fade the aura as it reaches the actual code."
+        },
+        "indentAura.showIndentWarnings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a warning aura when indentation looks inconsistent."
+        },
+        "indentAura.warningColor": {
+          "type": "string",
+          "default": "#EF4444",
+          "description": "Color used for indentation warning aura."
+        },
+        "indentAura.warningOpacity": {
+          "type": "number",
+          "default": 0.24,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Opacity of the indentation warning aura."
+        },
+        "indentAura.indentSize": {
+          "type": "string",
+          "default": "editor",
+          "enum": [
+            "editor",
+            "2",
+            "4",
+            "8"
+          ],
+          "description": "Indent size used for warning detection and tabGradient rendering. Use editor to follow VS Code tab size."
+        },
+        "indentAura.detectMixedTabsAndSpaces": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show warning aura when tabs and spaces are mixed in indentation."
+        },
+        "indentAura.maxIndentColumns": {
+          "type": "number",
+          "default": 10000,
+          "minimum": 4,
+          "maximum": 10000,
+          "description": "Maximum indentation columns to decorate per line."
+        },
+        "indentAura.refreshDelay": {
+          "type": "number",
+          "default": 25,
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Delay in milliseconds before refreshing decorations after editor changes."
+        },
+        "indentAura.excludedLanguages": {
+          "type": "array",
+          "default": [
+            "plaintext",
+            "log"
+          ],
+          "description": "Languages where Indent Aura should be disabled."
+        },
+        "indentAura.ignoreErrorLanguages": {
+          "type": "array",
+          "default": [
+            "markdown"
+          ],
+          "description": "Languages where warning aura should be ignored, while normal aura can still appear."
+        },
+        "indentAura.ignoreLinePatterns": {
+          "type": "array",
+          "default": [],
+          "description": "Regex patterns for lines where indentation warnings should be ignored."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "package": "vsce package"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PriyanshuSahoo-PS98Tech/indent-aura.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PriyanshuSahoo-PS98Tech/indent-aura/issues"
+  },
+  "homepage": "https://github.com/PriyanshuSahoo-PS98Tech/indent-aura#readme",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
